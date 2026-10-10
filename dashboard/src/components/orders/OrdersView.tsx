@@ -286,10 +286,7 @@ export const OrdersView: React.FC = () => {
             </div>
           </div>
           <p className="text-2xl font-bold mt-2 text-slate-900 dark:text-white font-['Outfit']">
-            {totalRevenue.toLocaleString('fr-FR', {
-              style: 'currency',
-              currency: 'EUR',
-            })}
+            {totalRevenue.toLocaleString('fr-FR')} DZD
           </p>
           <p className="text-[11px] text-slate-400 mt-1">Hors commandes annulées</p>
         </div>
@@ -457,7 +454,7 @@ export const OrdersView: React.FC = () => {
               className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-[#38b0e0] transition-colors flex items-center gap-1.5"
               title="Basculer l'ordre de tri"
             >
-              <span>{sortOrder === 'asc' ? 'Plus anciens d’abord)' : 'Plus récents d’abord'}</span>
+              <span>{sortOrder === 'asc' ? 'Plus anciens d’abord' : 'Plus récents d’abord'}</span>
             </button>
 
             <button
@@ -558,7 +555,7 @@ export const OrdersView: React.FC = () => {
                     {/* Total */}
                     <td className="py-4 px-6">
                       <span className="font-extrabold text-sm text-slate-900 dark:text-white">
-                        {Number(order.total_amount).toFixed(2)} €
+                        {Number(order.total_amount).toFixed(2)} DZD
                       </span>
                     </td>
 
@@ -643,7 +640,7 @@ export const OrdersView: React.FC = () => {
               <strong className="text-slate-900 dark:text-white font-semibold">
                 {orderToDelete.customer_name}
               </strong>{' '}
-              (Montant: {Number(orderToDelete.total_amount).toFixed(2)} €) ?
+              (Montant: {Number(orderToDelete.total_amount).toFixed(2)} DZD) ?
             </p>
             <p className="text-xs text-red-400/90 mt-1">
               Cette action supprimera également tous les articles associés.

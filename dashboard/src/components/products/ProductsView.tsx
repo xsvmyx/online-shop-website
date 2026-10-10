@@ -17,6 +17,7 @@ import {
 import { supabase, getProductImageUrl } from '../../lib/supabase'
 import type { Product } from '../../types'
 import { ProductModal } from './ProductModal'
+import { ProductDetailModal } from './ProductDetailModal'
 
 const ProductImageThumb: React.FC<{
   images?: string[] | null
@@ -206,13 +207,13 @@ export const ProductsView: React.FC = () => {
               Valeur du Stock
             </span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-              <span className="font-bold text-xs">€</span>
+              <span className="font-bold text-xs">DZD</span>
             </div>
           </div>
           <p className="text-2xl font-bold mt-2 text-slate-900 dark:text-white font-['Outfit']">
             {totalCatalogueValue.toLocaleString('fr-FR', {
               style: 'currency',
-              currency: 'EUR',
+              currency: 'DZD',
             })}
           </p>
           <p className="text-[11px] text-slate-400 mt-1">Valorisation marchande</p>
@@ -359,7 +360,9 @@ export const ProductsView: React.FC = () => {
                   return (
                     <tr
                       key={product.id}
-                      className="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors group"
+                      onDoubleClick={() => setProductDetail(product)}
+                      className="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors group cursor-pointer select-none"
+                      title="Double-cliquez pour afficher les détails complets"
                     >
                       {/* Product image & details */}
                       <td className="py-4 px-6">
@@ -384,7 +387,7 @@ export const ProductsView: React.FC = () => {
 
                       {/* Price */}
                       <td className="py-4 px-6 font-semibold text-slate-900 dark:text-white">
-                        {Number(product.price).toFixed(2)} €
+                        {Number(product.price).toFixed(2)} DZD
                       </td>
 
                       {/* Stock Badge */}
@@ -460,7 +463,9 @@ export const ProductsView: React.FC = () => {
             return (
               <div
                 key={product.id}
-                className="group rounded-3xl border border-slate-200 dark:border-[#261b6e] bg-white dark:bg-[#0e073c] overflow-hidden shadow-sm hover:shadow-md hover:border-[#f711a7]/40 transition-all flex flex-col justify-between"
+                onDoubleClick={() => setProductDetail(product)}
+                className="group rounded-3xl border border-slate-200 dark:border-[#261b6e] bg-white dark:bg-[#0e073c] overflow-hidden shadow-sm hover:shadow-md hover:border-[#f711a7]/40 transition-all flex flex-col justify-between cursor-pointer select-none"
+                title="Double-cliquez pour afficher les détails complets"
               >
                 <div>
                   {/* Image container */}
@@ -524,7 +529,7 @@ export const ProductsView: React.FC = () => {
                       Prix
                     </span>
                     <span className="text-base font-extrabold text-[#38b0e0]">
-                      {Number(product.price).toFixed(2)} €
+                      {Number(product.price).toFixed(2)} DZD
                     </span>
                   </div>
                   <button
@@ -599,87 +604,17 @@ export const ProductsView: React.FC = () => {
         </div>
       )}
 
-      {/* Product Quick View Modal */}
-      {productDetail && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
-            onClick={() => setProductDetail(null)}
-          />
-          <div className="relative w-full max-w-lg bg-white dark:bg-[#0e073c] border border-slate-200 dark:border-[#261b6e] rounded-3xl p-6 shadow-2xl z-10">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Fiche Produit : {productDetail.name}
-              </h3>
-              <button
-                onClick={() => setProductDetail(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-white transition-colors"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Images */}
-            {productDetail.images && productDetail.images.length > 0 ? (
-              <div className="grid grid-cols-2 gap-3 mt-4">
-                {productDetail.images.map((img, i) => {
-                  const resolved = getProductImageUrl(img) || img
-                  return (
-                    <img
-                      key={i}
-                      src={resolved}
-                      alt={productDetail.name}
-                      onError={(e) => {
-                        e.currentTarget.src = '/image.png'
-                      }}
-                      className="w-full h-36 object-cover rounded-xl border border-slate-200 dark:border-white/10"
-                    />
-                  )
-                })}
-              </div>
-            ) : (
-              <div className="py-8 text-center text-slate-400 text-xs">
-                Aucune image disponible
-              </div>
-            )}
-
-            <div className="mt-4 space-y-2 text-sm">
-              <p className="text-slate-600 dark:text-slate-300">
-                <span className="font-semibold text-slate-900 dark:text-white">Description :</span>{' '}
-                {productDetail.description || 'Non renseignée'}
-              </p>
-              <div className="flex gap-4 pt-2">
-                <div>
-                  <span className="text-xs text-slate-400 block">Prix unitaire</span>
-                  <span className="text-lg font-bold text-[#f711a7]">
-                    {Number(productDetail.price).toFixed(2)} €
-                  </span>
-                </div>
-                <div>
-                  <span className="text-xs text-slate-400 block">Stock actuel</span>
-                  <span className="text-lg font-bold text-[#38b0e0]">
-                    {productDetail.stock} unités
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 flex justify-end">
-              <button
-                onClick={() => {
-                  const toEdit = productDetail
-                  setProductDetail(null)
-                  setProductToEdit(toEdit)
-                  setIsModalOpen(true)
-                }}
-                className="px-4 py-2 rounded-xl bg-[#f711a7] text-white text-xs font-bold"
-              >
-                Éditer ce produit
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Large Product Detail Modal with Image Carousel */}
+      <ProductDetailModal
+        product={productDetail}
+        isOpen={Boolean(productDetail)}
+        onClose={() => setProductDetail(null)}
+        onEdit={(prod) => {
+          setProductDetail(null)
+          setProductToEdit(prod)
+          setIsModalOpen(true)
+        }}
+      />
     </div>
   )
 }

@@ -51,6 +51,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
           id,
           order_id,
           product_id,
+          product_name,
           quantity,
           unit_price,
           product:products (
@@ -303,7 +304,10 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                     {items.map((item) => {
-                      const productName = item.product?.name || `Produit #${item.product_id.slice(0, 8)}`
+                      const productName =
+                        item.product?.name ||
+                        item.product_name ||
+                        (item.product_id ? `Produit #${item.product_id.slice(0, 8)}` : 'Article commandé')
                       const rawThumb =
                         item.product?.images && item.product.images.length > 0
                           ? item.product.images[0]
@@ -338,10 +342,10 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                             x{item.quantity}
                           </td>
                           <td className="py-3 px-4 text-right text-slate-600 dark:text-slate-300">
-                            {Number(item.unit_price).toFixed(2)} €
+                            {Number(item.unit_price).toFixed(2)} DZD
                           </td>
                           <td className="py-3 px-4 text-right font-bold text-slate-900 dark:text-white">
-                            {subtotal.toFixed(2)} €
+                            {subtotal.toFixed(2)} DZD
                           </td>
                         </tr>
                       )
@@ -356,7 +360,7 @@ export const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
           <div className="p-4 rounded-2xl bg-gradient-to-r from-[#0d063a] to-[#120a48] border border-white/10 flex items-center justify-between text-white">
             <span className="text-sm font-semibold tracking-wide">Montant Total Facturé</span>
             <span className="text-2xl font-extrabold text-[#38b0e0] font-['Outfit']">
-              {Number(order.total_amount).toFixed(2)} €
+              {Number(order.total_amount).toFixed(2)} DZD
             </span>
           </div>
         </div>
