@@ -1,0 +1,43 @@
+# ── Scripts & Tests locaux (avec clés/tokens) ──
+commands.sh
+commands_client.sh
+*.local.sh
+*prompt.md
+
+# ── Variables d'environnement & Secrets ──
+.env
+.env.local
+.env.*.local
+*.env
+
+# ── Supabase ──
+supabase/.temp/
+supabase/.branches/
+
+# ── Dépendances & Builds (Node / Frontend / Dashboard) ──
+node_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+
+# ── Logs ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Système d'exploitation & IDE ──
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Divers / Cache ──
+.cache/
+.turbo/
