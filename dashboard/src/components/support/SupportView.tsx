@@ -33,7 +33,7 @@ export const SupportView: React.FC = () => {
 
   const copyConfigInfo = () => {
     navigator.clipboard.writeText(
-      `URL: ${import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'}\nStatus: ${dbStatus}`
+      `URL: ${import.meta.env.SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'}\nStatus: ${dbStatus}`
     )
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -90,7 +90,7 @@ export const SupportView: React.FC = () => {
               )}
             </div>
             <p className="text-[11px] text-slate-400 mt-2 font-mono truncate">
-              {import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'}
+              {import.meta.env.SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'}
             </p>
           </div>
 
