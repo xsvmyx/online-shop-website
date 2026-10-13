@@ -31,13 +31,16 @@ export const HomeView: React.FC<Props> = ({ onAddToCart, cart, onNavigateShop, o
   return (
     <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
       {/* ── Hero ────────────────────────────────────── */}
-      <section style={{
-        position: 'relative',
-        padding: '56px 48px 48px',
-        overflow: 'hidden',
-        borderBottom: '1px solid var(--border)',
-        flexShrink: 0,
-      }}>
+      <section
+        className="hero-container"
+        style={{
+          position: 'relative',
+          padding: '56px 48px 48px',
+          overflow: 'hidden',
+          borderBottom: '1px solid var(--border)',
+          flexShrink: 0,
+        }}
+      >
         {/* bg glow blobs */}
         <div style={{
           position: 'absolute', top: '-40px', right: '-40px',
@@ -82,7 +85,7 @@ export const HomeView: React.FC<Props> = ({ onAddToCart, cart, onNavigateShop, o
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(36px, 5vw, 60px)',
+            fontSize: 'clamp(32px, 6vw, 60px)',
             fontFamily: 'var(--font-display)',
             fontWeight: 800,
             lineHeight: 1.05,
@@ -108,30 +111,33 @@ export const HomeView: React.FC<Props> = ({ onAddToCart, cart, onNavigateShop, o
               <ShoppingCart size={16} />
               Voir le catalogue
             </button>
-            {/* <button className="btn btn-ghost" style={{ fontSize: 14 }}>
-              <Star size={14} />
-              Nos meilleures ventes
-            </button> */}
           </div>
         </div>
       </section>
 
       {/* ── Stats bar ───────────────────────────────── */}
-      <div style={{
-        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
-        borderBottom: '1px solid var(--border)',
-        flexShrink: 0,
-      }}>
+      <div
+        className="stats-bar"
+        style={{
+          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
+          borderBottom: '1px solid var(--border)',
+          flexShrink: 0,
+        }}
+      >
         {[
           { value: '5+', label: 'Produits disponibles' },
           { value: '100%', label: 'Paiement à la livraison' },
           { value: '48h', label: 'Livraison express' },
         ].map((s, i) => (
-          <div key={i} style={{
-            padding: '20px 32px',
-            borderRight: i < 2 ? '1px solid var(--border)' : 'none',
-            textAlign: 'center',
-          }}>
+          <div
+            key={i}
+            className="stats-item"
+            style={{
+              padding: '20px 32px',
+              borderRight: i < 2 ? '1px solid var(--border)' : 'none',
+              textAlign: 'center',
+            }}
+          >
             <div style={{ fontSize: 26, fontFamily: 'var(--font-display)', fontWeight: 800, color: i % 2 === 0 ? 'var(--pink)' : 'var(--cyan)' }}>
               {s.value}
             </div>
@@ -141,7 +147,7 @@ export const HomeView: React.FC<Props> = ({ onAddToCart, cart, onNavigateShop, o
       </div>
 
       {/* ── Featured products ────────────────────────── */}
-      <section style={{ padding: '40px 48px 48px', flex: 1 }}>
+      <section className="section-padding" style={{ padding: '40px 48px 48px', flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
           <div>
             <h2 style={{ fontSize: 22, fontFamily: 'var(--font-display)', fontWeight: 700 }}>

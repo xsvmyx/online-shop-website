@@ -38,7 +38,7 @@ export const CartDrawer: React.FC<Props> = ({
       {/* Drawer */}
       <aside style={{
         position: 'fixed', top: 0, right: 0, bottom: 0,
-        width: 400, zIndex: 50,
+        width: 400, maxWidth: '100vw', zIndex: 50,
         background: 'var(--bg-surface)',
         borderLeft: '1px solid var(--border)',
         display: 'flex', flexDirection: 'column',

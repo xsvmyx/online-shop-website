@@ -72,14 +72,17 @@ export const ShopView: React.FC<Props> = ({ onAddToCart, cart, onSelectProduct }
   return (
     <div style={{ flex: 1, overflowY: 'auto' }}>
       {/* ── Toolbar ─────────────────────────────────── */}
-      <div style={{
-        padding: '20px 32px',
-        borderBottom: '1px solid var(--border)',
-        display: 'flex', flexDirection: 'column', gap: 12,
-        position: 'sticky', top: 0, zIndex: 5,
-        background: 'var(--bg-surface)',
-        transition: 'background-color 0.3s ease',
-      }}>
+      <div
+        className="toolbar-padding"
+        style={{
+          padding: '20px 32px',
+          borderBottom: '1px solid var(--border)',
+          display: 'flex', flexDirection: 'column', gap: 12,
+          position: 'sticky', top: 0, zIndex: 5,
+          background: 'var(--bg-surface)',
+          transition: 'background-color 0.3s ease',
+        }}
+      >
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           {/* Search */}
           <div style={{ flex: 1, position: 'relative' }}>
@@ -183,7 +186,7 @@ export const ShopView: React.FC<Props> = ({ onAddToCart, cart, onSelectProduct }
       </div>
 
       {/* ── Products grid ────────────────────────────── */}
-      <div style={{ padding: '32px' }}>
+      <div className="section-padding" style={{ padding: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
           <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
             {filtered.length} {filtered.length === 1 ? 'produit' : 'produits'}

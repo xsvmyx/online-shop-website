@@ -16,6 +16,8 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [isDark, setIsDark] = useState(true)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   // Apply theme on <html> so all CSS variables cascade globally
   useEffect(() => {
@@ -56,6 +58,10 @@ export default function App() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         cartCount={totalItems}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={() => setIsSidebarCollapsed(c => !c)}
+        isOpenMobile={isMobileMenuOpen}
+        onCloseMobile={() => setIsMobileMenuOpen(false)}
       />
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
@@ -65,6 +71,7 @@ export default function App() {
           onCartOpen={() => setCartOpen(true)}
           isDark={isDark}
           onToggleTheme={() => setIsDark(d => !d)}
+          onOpenMobile={() => setIsMobileMenuOpen(true)}
         />
 
         <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>

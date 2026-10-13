@@ -9,6 +9,7 @@ interface Props {
   onCartOpen: () => void
   isDark: boolean
   onToggleTheme: () => void
+  onOpenMobile?: () => void
 }
 
 const tabLabels: Record<Tab, string> = {
@@ -17,14 +18,21 @@ const tabLabels: Record<Tab, string> = {
   contact: 'Contact',
 }
 
-export const ClientHeader: React.FC<Props> = ({ activeTab, cartCount, onCartOpen, isDark, onToggleTheme }) => {
+export const ClientHeader: React.FC<Props> = ({
+  activeTab,
+  cartCount,
+  onCartOpen,
+  isDark,
+  onToggleTheme,
+  onOpenMobile,
+}) => {
   return (
     <header style={{
       height: 'var(--header-h)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '0 24px',
+      padding: '0 20px',
       background: 'var(--bg-surface)',
       borderBottom: '1px solid var(--border)',
       position: 'sticky',
@@ -33,15 +41,38 @@ export const ClientHeader: React.FC<Props> = ({ activeTab, cartCount, onCartOpen
       flexShrink: 0,
       transition: 'background-color 0.3s ease, border-color 0.3s ease',
     }}>
-      {/* Breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 11, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          GameStore
-        </span>
-        <span style={{ color: 'var(--border)', fontSize: 12 }}>/</span>
-        <span style={{ fontSize: 13, color: 'var(--cyan)', fontWeight: 600 }}>
-          {tabLabels[activeTab]}
-        </span>
+      {/* Left: Mobile hamburger + Breadcrumb */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        {onOpenMobile && (
+          <button
+            onClick={onOpenMobile}
+            className="mobile-menu-btn"
+            style={{
+              width: 36,
+              height: 36,
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'var(--bg-elevated)',
+              border: '1px solid var(--border)',
+              borderRadius: 2,
+              cursor: 'pointer',
+              color: 'var(--text-primary)',
+            }}
+            title="Ouvrir le menu"
+          >
+            <Menu size={18} />
+          </button>
+        )}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            GameStore
+          </span>
+          <span style={{ color: 'var(--border)', fontSize: 12 }}>/</span>
+          <span style={{ fontSize: 13, color: 'var(--cyan)', fontWeight: 600 }}>
+            {tabLabels[activeTab]}
+          </span>
+        </div>
       </div>
 
       {/* Actions */}
