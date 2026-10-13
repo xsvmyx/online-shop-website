@@ -46,10 +46,30 @@ const DashboardContent: React.FC = () => {
     }
 
     loadCounts()
-    // Poll or refresh every 20 seconds
-    const interval = setInterval(loadCounts, 20000)
-    return () => clearInterval(interval)
-  }, [session, activeTab])
+
+    // Watcher temps réel pour actualiser les compteurs automatiquement
+    const channel = supabase
+      .channel('app-badges-watcher')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'orders' },
+        () => {
+          loadCounts()
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'products' },
+        () => {
+          loadCounts()
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [session])
 
   // 1. Loading state while checking persistent session
   if (loading) {

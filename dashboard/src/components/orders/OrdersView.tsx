@@ -85,6 +85,42 @@ export const OrdersView: React.FC = () => {
 
   useEffect(() => {
     fetchOrders()
+
+    // Watcher temps réel Supabase sur la table orders
+    const channel = supabase
+      .channel('orders-realtime-watcher')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'orders' },
+        (payload) => {
+          if (payload.eventType === 'INSERT') {
+            const newOrder = payload.new as Order
+            setOrders((prev) => {
+              // Vérifie si la commande n'est pas déjà présente
+              if (prev.some((o) => o.id === newOrder.id)) return prev
+              return [...prev, newOrder]
+            })
+          } else if (payload.eventType === 'UPDATE') {
+            const updatedOrder = payload.new as Order
+            setOrders((prev) =>
+              prev.map((o) => (o.id === updatedOrder.id ? updatedOrder : o))
+            )
+            // Met à jour la modale si la commande actuellement ouverte est modifiée
+            setSelectedOrder((prev) =>
+              prev && prev.id === updatedOrder.id ? updatedOrder : prev
+            )
+          } else if (payload.eventType === 'DELETE') {
+            const deletedId = (payload.old as { id: string }).id
+            setOrders((prev) => prev.filter((o) => o.id !== deletedId))
+            setSelectedOrder((prev) => (prev && prev.id === deletedId ? null : prev))
+          }
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
   }, [])
 
   // Filter and sort orders
@@ -449,6 +485,11 @@ export const OrdersView: React.FC = () => {
 
           {/* Sort Order & Refresh */}
           <div className="flex items-center gap-2 ml-auto">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-medium" title="Watcher actif : synchronisation en direct sans recharger">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>En direct</span>
+            </div>
+
             <button
               onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
               className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-[#38b0e0] transition-colors flex items-center gap-1.5"
@@ -460,7 +501,7 @@ export const OrdersView: React.FC = () => {
             <button
               onClick={fetchOrders}
               className="p-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors"
-              title="Rafraîchir"
+              title="Rafraîchir manuellement"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>
