@@ -43,13 +43,13 @@ export const ContactView: React.FC = () => {
               {
                 icon: <Phone size={18} color="var(--pink)" />,
                 title: 'Téléphone',
-                value: '0661 23 45 67',
+                value: '05 41 63 27 51',
                 sub: 'Dim – Jeu, 9h – 20h',
               },
               {
                 icon: <Mail size={18} color="var(--cyan)" />,
                 title: 'Email',
-                value: 'contact@gamestore.dz',
+                value: 'mahisamy04@gmail.com',
                 sub: 'Réponse sous 24h',
               },
               {
